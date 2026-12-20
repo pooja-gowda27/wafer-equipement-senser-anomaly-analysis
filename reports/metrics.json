@@ -1,0 +1,382 @@
+{
+  "raw_shape": [
+    51870,
+    20
+  ],
+  "raw_duplicates": 30,
+  "raw_missing_pct": {
+    "temperature": 1.328,
+    "pressure": 1.215,
+    "rf_power": 1.243,
+    "gas_flow": 1.136,
+    "vibration": 1.172,
+    "humidity": 1.294,
+    "sensor_current": 1.294,
+    "sensor_voltage": 1.247
+  },
+  "clean_shape": [
+    51840,
+    21
+  ],
+  "anomaly_rate_pct": 3.91,
+  "lookahead_test_passed": true,
+  "n_candidate_features": 142,
+  "split_rows": {
+    "train": 31104,
+    "val": 10224,
+    "test": 10224,
+    "gap": 288
+  },
+  "split_anomaly_rate_pct": {
+    "gap": 5.9,
+    "test": 2.68,
+    "train": 3.75,
+    "val": 5.56
+  },
+  "split_periods": {
+    "gap": [
+      "2026-02-24 00:00:00",
+      "2026-03-14 05:45:00"
+    ],
+    "test": [
+      "2026-03-14 06:00:00",
+      "2026-03-31 23:45:00"
+    ],
+    "train": [
+      "2026-01-01 00:00:00",
+      "2026-02-23 23:45:00"
+    ],
+    "val": [
+      "2026-02-24 06:00:00",
+      "2026-03-13 23:45:00"
+    ]
+  },
+  "anomaly_detection": {
+    "val": {
+      "Rolling z-score (|z|>3.5)": {
+        "precision": 0.22699386503067484,
+        "recall": 0.06514084507042253,
+        "f1": 0.1012311901504788,
+        "flagged_pct": 1.5942879499217528,
+        "tn": 9530,
+        "fp": 126,
+        "fn": 531,
+        "tp": 37
+      },
+      "IQR fences (k=3)": {
+        "precision": 0.6298342541436464,
+        "recall": 0.2007042253521127,
+        "f1": 0.30440587449933243,
+        "flagged_pct": 1.7703442879499216,
+        "tn": 9589,
+        "fp": 67,
+        "fn": 454,
+        "tp": 114
+      },
+      "Control chart (6-reading mean, 3 sd)": {
+        "precision": 0.539015606242497,
+        "recall": 0.7904929577464789,
+        "f1": 0.6409707351891506,
+        "flagged_pct": 8.147496087636933,
+        "tn": 9272,
+        "fp": 384,
+        "fn": 119,
+        "tp": 449
+      },
+      "Statistical vote (>=2 of 3)": {
+        "precision": 0.6237113402061856,
+        "recall": 0.2130281690140845,
+        "f1": 0.31758530183727035,
+        "flagged_pct": 1.8974960876369327,
+        "tn": 9583,
+        "fp": 73,
+        "fn": 447,
+        "tp": 121
+      },
+      "Isolation Forest (train 95th-pct threshold)": {
+        "precision": 0.3967391304347826,
+        "recall": 0.5140845070422535,
+        "f1": 0.44785276073619634,
+        "flagged_pct": 7.198748043818466,
+        "tn": 9212,
+        "fp": 444,
+        "fn": 276,
+        "tp": 292
+      },
+      "Isolation Forest (val-calibrated threshold)": {
+        "precision": 0.383199079401611,
+        "recall": 0.5862676056338029,
+        "f1": 0.46346555323590816,
+        "flagged_pct": 8.49960876369327,
+        "tn": 9120,
+        "fp": 536,
+        "fn": 235,
+        "tp": 333
+      }
+    },
+    "test": {
+      "Rolling z-score (|z|>3.5)": {
+        "precision": 0.16339869281045752,
+        "recall": 0.09124087591240876,
+        "f1": 0.117096018735363,
+        "flagged_pct": 1.4964788732394365,
+        "tn": 9822,
+        "fp": 128,
+        "fn": 249,
+        "tp": 25
+      },
+      "IQR fences (k=3)": {
+        "precision": 0.49612403100775193,
+        "recall": 0.23357664233576642,
+        "f1": 0.3176178660049628,
+        "flagged_pct": 1.261737089201878,
+        "tn": 9885,
+        "fp": 65,
+        "fn": 210,
+        "tp": 64
+      },
+      "Control chart (6-reading mean, 3 sd)": {
+        "precision": 0.46604215456674475,
+        "recall": 0.7262773722627737,
+        "f1": 0.5677603423680456,
+        "flagged_pct": 4.176447574334898,
+        "tn": 9722,
+        "fp": 228,
+        "fn": 75,
+        "tp": 199
+      },
+      "Statistical vote (>=2 of 3)": {
+        "precision": 0.48872180451127817,
+        "recall": 0.23722627737226276,
+        "f1": 0.3194103194103194,
+        "flagged_pct": 1.3008607198748043,
+        "tn": 9882,
+        "fp": 68,
+        "fn": 209,
+        "tp": 65
+      },
+      "Isolation Forest (train 95th-pct threshold)": {
+        "precision": 0.25770308123249297,
+        "recall": 0.3357664233576642,
+        "f1": 0.29160063391442154,
+        "flagged_pct": 3.491784037558685,
+        "tn": 9685,
+        "fp": 265,
+        "fn": 182,
+        "tp": 92
+      },
+      "Isolation Forest (val-calibrated threshold)": {
+        "precision": 0.24145785876993167,
+        "recall": 0.38686131386861317,
+        "f1": 0.2973352033660589,
+        "flagged_pct": 4.293818466353678,
+        "tn": 9617,
+        "fp": 333,
+        "fn": 168,
+        "tp": 106
+      }
+    }
+  },
+  "isolation_forest_thresholds": {
+    "train_95th_percentile": 0.4461198385388569,
+    "val_calibrated": 0.44129883557260946
+  },
+  "feature_selection": {
+    "n_start": 142,
+    "n_after_corr": 126,
+    "n_final": 40
+  },
+  "selected_features": [
+    "vibration_roll48_std",
+    "temperature_roll48_std",
+    "wafer_count",
+    "vibration_long_trend",
+    "sensor_current_long_trend",
+    "vibration_roll12_min",
+    "gas_flow_roll12_max",
+    "rf_power_roll12_max",
+    "gas_flow_roll12_median",
+    "sensor_current_roll12_max",
+    "gas_flow_roll12_mean",
+    "pressure_roll12_min",
+    "temperature_roll12_mean",
+    "sensor_current_roll48_std",
+    "vibration_roll12_mean",
+    "sensor_current_roll12_mean",
+    "pressure_roll12_mean",
+    "gas_flow_long_trend",
+    "vibration_roll12_max",
+    "pressure_roll12_max",
+    "sensor_current_roll12_min",
+    "temperature_roll12_max",
+    "temperature_long_trend",
+    "temperature_roll48_mean",
+    "pressure_roll48_std",
+    "gas_flow_roll12_min",
+    "rf_power_long_trend",
+    "pressure_roll48_mean",
+    "rf_power_roll12_median",
+    "temperature",
+    "temperature_roll12_min",
+    "gas_flow_roll48_mean",
+    "vibration_lag_1",
+    "rf_power_roll12_mean",
+    "sensor_current_roll48_mean",
+    "pressure_long_trend",
+    "vibration_roll48_mean",
+    "vibration_lag_3",
+    "vibration",
+    "gas_flow"
+  ],
+  "best_params": {
+    "Logistic Regression": {
+      "C": 1
+    },
+    "Random Forest": {
+      "max_depth": 12,
+      "min_samples_leaf": 20,
+      "max_features": "sqrt"
+    },
+    "XGBoost": {
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "min_child_weight": 10,
+      "n_estimators": 513
+    }
+  },
+  "supervised_val": {
+    "Logistic Regression": {
+      "accuracy": 0.9151995305164319,
+      "precision": 0.2608,
+      "recall": 0.2869718309859155,
+      "f1": 0.2732606873428332,
+      "roc_auc": 0.7423502281293395,
+      "pr_auc": 0.17634692694181173,
+      "threshold": 0.9003279883214022,
+      "tn": 9194,
+      "fp": 462,
+      "fn": 405,
+      "tp": 163
+    },
+    "Random Forest": {
+      "accuracy": 0.9618544600938967,
+      "precision": 0.6386292834890965,
+      "recall": 0.721830985915493,
+      "f1": 0.6776859504132231,
+      "roc_auc": 0.9742809331131779,
+      "pr_auc": 0.7175837569214242,
+      "threshold": 0.3411634428964274,
+      "tn": 9424,
+      "fp": 232,
+      "fn": 158,
+      "tp": 410
+    },
+    "XGBoost": {
+      "accuracy": 0.9636150234741784,
+      "precision": 0.6380281690140845,
+      "recall": 0.7975352112676056,
+      "f1": 0.7089201877934272,
+      "roc_auc": 0.9748598258982227,
+      "pr_auc": 0.746904279734469,
+      "threshold": 0.17407176946148453,
+      "tn": 9399,
+      "fp": 257,
+      "fn": 115,
+      "tp": 453
+    }
+  },
+  "supervised_test": {
+    "Logistic Regression": {
+      "accuracy": 0.9472809076682316,
+      "precision": 0.007434944237918215,
+      "recall": 0.0072992700729927005,
+      "f1": 0.007366482504604052,
+      "roc_auc": 0.7473242123023879,
+      "pr_auc": 0.05496015312989747,
+      "threshold": 0.9003279883214022,
+      "tn": 9683,
+      "fp": 267,
+      "fn": 272,
+      "tp": 2
+    },
+    "Random Forest": {
+      "accuracy": 0.983274647887324,
+      "precision": 0.8083832335329342,
+      "recall": 0.4927007299270073,
+      "f1": 0.6122448979591837,
+      "roc_auc": 0.9616278472655247,
+      "pr_auc": 0.6297999460722151,
+      "threshold": 0.3411634428964274,
+      "tn": 9918,
+      "fp": 32,
+      "fn": 139,
+      "tp": 135
+    },
+    "XGBoost": {
+      "accuracy": 0.9790688575899843,
+      "precision": 0.6724137931034483,
+      "recall": 0.42700729927007297,
+      "f1": 0.5223214285714286,
+      "roc_auc": 0.9421167883211679,
+      "pr_auc": 0.5483829605509429,
+      "threshold": 0.17407176946148453,
+      "tn": 9893,
+      "fp": 57,
+      "fn": 157,
+      "tp": 117
+    }
+  },
+  "naive_all_normal_accuracy_test": 0.9732003129890454,
+  "xgb_gain_importance_top15": {
+    "vibration_roll48_std": 0.10980000346899033,
+    "gas_flow_roll12_mean": 0.058400001376867294,
+    "temperature_roll48_std": 0.050200000405311584,
+    "gas_flow_roll12_max": 0.04749999940395355,
+    "rf_power_long_trend": 0.037700001150369644,
+    "rf_power_roll12_max": 0.0348999984562397,
+    "gas_flow_roll12_min": 0.03449999913573265,
+    "sensor_current_roll48_std": 0.0340999998152256,
+    "wafer_count": 0.03099999949336052,
+    "sensor_current_long_trend": 0.03060000017285347,
+    "temperature_roll12_min": 0.030500000342726707,
+    "temperature_roll12_mean": 0.029600000008940697,
+    "pressure_roll12_mean": 0.028999999165534973,
+    "temperature_roll12_max": 0.02889999933540821,
+    "vibration_roll12_mean": 0.02710000053048134
+  },
+  "xgb_mean_abs_shap_top15": {
+    "vibration_roll48_std": 1.1229000091552734,
+    "temperature_roll48_std": 0.5364000201225281,
+    "wafer_count": 0.4959999918937683,
+    "rf_power_roll12_max": 0.43220001459121704,
+    "pressure_roll12_min": 0.415800005197525,
+    "sensor_current_roll12_max": 0.36719998717308044,
+    "vibration_long_trend": 0.3084000051021576,
+    "sensor_current_roll48_mean": 0.28360000252723694,
+    "vibration_roll48_mean": 0.2806999981403351,
+    "temperature": 0.2775999903678894,
+    "vibration_roll12_min": 0.2623000144958496,
+    "sensor_current_roll48_std": 0.2583000063896179,
+    "gas_flow_roll12_max": 0.25540000200271606,
+    "sensor_current_roll12_min": 0.24609999358654022,
+    "temperature_long_trend": 0.23360000550746918
+  },
+  "rf_importance_top15": {
+    "vibration_roll48_std": 0.0738,
+    "temperature_roll48_std": 0.0608,
+    "vibration_long_trend": 0.0567,
+    "wafer_count": 0.0502,
+    "sensor_current_roll48_std": 0.0373,
+    "sensor_current_long_trend": 0.0367,
+    "pressure_roll12_min": 0.0354,
+    "vibration_roll12_min": 0.0348,
+    "gas_flow_roll12_max": 0.0266,
+    "temperature_roll12_mean": 0.0264,
+    "gas_flow_roll12_mean": 0.0255,
+    "rf_power_roll12_max": 0.025,
+    "rf_power_roll12_median": 0.0246,
+    "vibration_roll12_mean": 0.0241,
+    "pressure_roll12_mean": 0.0237
+  },
+  "runtime_sec": 95.8
+}

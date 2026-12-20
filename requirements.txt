@@ -1,0 +1,11 @@
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.4
+xgboost>=2.0
+matplotlib>=3.8
+seaborn>=0.13
+streamlit>=1.35
+# only needed to re-run / re-execute the notebooks
+jupyter
+nbconvert
+ipykernel
